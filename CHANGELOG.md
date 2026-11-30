@@ -5,6 +5,10 @@ Tutte le modifiche rilevanti a questo modulo sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/)
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## 1.5.4
+
+- Changed: `cookie-banner.js` caricato con `defer`, quindi non blocca più il rendering della pagina (Lighthouse "Eliminate render-blocking resources"). Il banner si apre come prima: lo script partiva già su `DOMContentLoaded`, e gli script bloccati (`type="text/plain"`) vengono attivati solo dopo il consenso come prima.
+
 ## 1.5.3
 
 - Changed: il banner non forza più un ricalcolo del layout (`offsetWidth`) quando compare: la transizione parte al frame successivo con `requestAnimationFrame`. PageSpeed non segnala più l'"adattamento dinamico forzato del contenuto" (forced reflow). Nessun cambiamento visibile.
